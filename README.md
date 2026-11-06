@@ -10,16 +10,17 @@ Available immediately · open to relocation worldwide and remote roles.
 
 ## What I'm building
 
-### Atlas — Personal AI operating system · private repo · [2-minute explainer](https://youtu.be/BMnlgIhvWiY)
+### [Noravi](https://github.com/noraviai) — Personal AI operating system · private repo · [write-up](https://fahadbilal.com/work/noravi/) · [2-minute explainer](https://youtu.be/BMnlgIhvWiY) (filmed as Atlas)
 
-A multi-agent AI system I built alone in Node.js, with no orchestration framework. It has run 24/7 on my own Oracle Cloud server since February 2026.
+**One mind, many bodies:** a single-user assistant on its own server, with one conversation and one memory shared by Telegram, a web dashboard with live voice, and a companion on my Windows laptop. I built it alone in Node.js, with no orchestration framework, and it has run 24/7 on a free-tier Oracle Cloud ARM server (4 cores, no GPU) since February 2026. It was called Atlas until November 2026.
 
 - **116 tools across 15 MCP servers**, a queen agent coordinating 9 workers, and 17 recurring autonomous workflows.
+- **Laptop control by voice:** up to three actions planned in one model call. Each action's danger tier is fixed in the laptop's own code, never by a model, and dangerous ones wait for a physical key press. Laptop output never reaches a model.
 - **Routing:** a fast router model picks one of six routes; DeepSeek does the heavy reasoning, falling back to Groq and then local Gemma and Qwen.
 - **Hybrid RAG:** pgvector similarity fused with PostgreSQL full-text search via Reciprocal Rank Fusion.
 - **Safety:** five-tier tool authorisation, prompt-injection defence, credential scrubbing; risky actions wait for my approval on my phone.
-- **ML:** a gradient-boosted model (R² 0.87, MAE 7.3 on a 0–100 scale) reproduces Atlas's job-fit scores instantly and at no cost. Retrained every Sunday; a new version replaces the old only if it's measurably better (1 promotion, 9 rejections since August).
-- **Observability:** 1,000+ tests, every API call logged with its cost, Prometheus and Grafana across 33 gauges. Under $5 a month since May 2026.
+- **ML:** a gradient-boosted model (R² 0.87, MAE 7.3 on a 0–100 scale) reproduces Noravi's job-fit scores instantly and at no cost. Retrained every Sunday; a new version replaces the old only if it's measurably better (1 promotion, 9 rejections since August).
+- **Observability:** about 1,430 tests across four repositories, every API call logged with its cost, Prometheus and Grafana across 33 gauges. Under $5 a month since May 2026.
 - Voice and chat in English, Urdu and Punjabi.
 
 ### [Convolvger](https://github.com/fahadbilalsaleem/convolvger) — AI conversation archiver · [PyPI](https://pypi.org/project/convolvger/)
