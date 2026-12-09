@@ -18,9 +18,9 @@ Available immediately · open to relocation worldwide and remote roles.
 - **Laptop control by voice:** up to three actions planned in one model call. Each action's danger tier is fixed in the laptop's own code, never by a model, and dangerous ones wait for a physical key press. Laptop output never reaches a model.
 - **Routing:** a fast router model picks one of six routes; DeepSeek does the heavy reasoning, falling back to Groq and then local Gemma and Qwen.
 - **Hybrid RAG:** pgvector similarity fused with PostgreSQL full-text search via Reciprocal Rank Fusion.
-- **Safety:** five-tier tool authorisation, prompt-injection defence, credential scrubbing; risky actions wait for my approval on my phone.
+- **Safety:** five-tier tool authorization, prompt-injection defense, credential scrubbing; risky actions wait for my approval on my phone.
 - **ML:** a gradient-boosted model (R² 0.87, MAE 7.3 on a 0–100 scale) reproduces Noravi's job-fit scores instantly and at no cost. Retrained every Sunday; a new version replaces the old only if it's measurably better (1 promotion, 9 rejections since August).
-- **Observability:** about 1,430 tests across four repositories, every API call logged with its cost, Prometheus and Grafana across 33 gauges. Under $5 a month since May 2026.
+- **Observability:** about 1,430 tests across four repositories, every API call logged with its cost, metrics in Prometheus and Grafana. Under $5 a month since May 2026.
 - Voice and chat in English, Urdu and Punjabi.
 
 ### [Convolvger](https://github.com/fahadbilalsaleem/convolvger) — AI conversation archiver · [PyPI](https://pypi.org/project/convolvger/)
@@ -29,11 +29,15 @@ Turns public share links from eight AI providers (ChatGPT, Claude, Gemini, Grok,
 
 `Python 3.12+` `Pydantic` `Typer` `httpx` `pytest` `mypy --strict` `GitHub Actions`
 
-### [Taphonomy](https://github.com/fahadbilalsaleem/taphonomy) — FAT32 evidence recovery in Rust
+### [Taphonomy](https://github.com/fahadbilalsaleem/taphonomy) — FAT and exFAT evidence recovery in Rust · [write-up](https://fahadbilal.com/work/taphonomy/) · [explainer video](https://youtu.be/MB1GWNnh9Ss)
 
-Recovers deleted and quick-format-orphaned files from FAT32 disk images. Read-only, SHA-256 hashing, and a named refusal wherever a recovery can't be supported. Checked against three NIST CFReDS images and The Sleuth Kit 4.12.1: every file it recovered matched NIST's documented sectors. 17 ADRs, 8 recorded experiments, 295 tests.
+Recovers deleted files from FAT12, FAT16, FAT32 and exFAT disk images, on MBR and GPT disks, and files orphaned by a quick format. Read-only, SHA-256 hashing, and a named refusal wherever a recovery can't be supported.
 
-`Rust` `SHA-256` `FAT32` `GitHub Actions`
+- **exFAT:** 656 of 656 recovered files correct across all 20 NIST CFReDS exFAT images plus one made on Linux; the two files a simpler rule gets wrong are refused.
+- **FAT:** every recovered file matched NIST's content; the fragmented files The Sleuth Kit 4.12.1 recovers are refused rather than guessed.
+- **Process:** 28 decision records, 13 recorded experiments, 859 tests, fuzz targets replayed in CI. Current release v0.4.0, a static Linux binary.
+
+`Rust` `SHA-256` `FAT12/16/32` `exFAT` `GPT` `NIST CFReDS` `GitHub Actions`
 
 ### [Orbital Viewer](https://github.com/fahadbilalsaleem/orbital-viewer) — Satellite tasking · [live demo](https://geo.fahadbilal.com)
 
@@ -43,7 +47,7 @@ A 3D globe with live SGP4 propagation over CelesTrak TLEs, real Copernicus Senti
 
 ### [Project Ephemeris](https://github.com/fahadbilalsaleem/project-ephemeris) — Satellite passes
 
-Built in three days as a technical assessment: about 60 MB of orbital-track data processed with DuckDB Spatial behind a Node/Express/TypeScript API, visualised on MapLibre GL JS, containerised, with CI and Vitest.
+Built in three days as a technical assessment: about 60 MB of orbital-track data processed with DuckDB Spatial behind a Node/Express/TypeScript API, visualized on MapLibre GL JS, containerized, with CI and Vitest.
 
 ### [Web Performance Monitor](https://github.com/fahadbilalsaleem/performance-monitor) — Core Web Vitals over time · [live demo](https://performance-monitor-beta.vercel.app)
 
@@ -60,6 +64,8 @@ Runs PageSpeed Insights audits on mobile and desktop and keeps every run, so LCP
 | **Professional** | PHP · JavaScript · MySQL · WordPress · WooCommerce · Shopify Liquid · Cloudflare · technical SEO · Core Web Vitals |
 | **Independent** | TypeScript · Python · Rust · Node.js · FastAPI · PostgreSQL · PostGIS · pgvector · React 19 · Next.js · Docker · NGINX · Oracle Cloud · Prometheus · Grafana · GitHub Actions |
 | **AI** | MCP · multi-agent orchestration · hybrid RAG · LLM routing and fallback · DeepSeek · Groq · Ollama · scikit-learn |
+
+**Certification:** Oracle Cloud Infrastructure 2026 Certified Foundations Associate (Nov 2026) · [verify](https://catalog-education.oracle.com/ords/certview/sharebadge?id=0A289C77CCB43299BE8131563B4EB14F9FCB0F9DDB1DE5A1F086F81D4282F036)
 
 ---
 
