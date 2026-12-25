@@ -15,13 +15,13 @@ Available immediately · open to relocation worldwide and remote roles.
 **One mind, many bodies:** a single-user assistant on its own server, with one conversation and one memory shared by Telegram, a web dashboard with live voice, and a companion on my Windows laptop. I built it alone in Node.js, with no orchestration framework, and it has run 24/7 on a free-tier Oracle Cloud ARM server (4 cores, no GPU) since February 2026. It was called Atlas until November 2026.
 
 - **116 tools across 15 MCP servers**, a queen agent coordinating 9 workers, and 17 recurring autonomous workflows.
-- **Laptop control by voice:** up to three actions planned in one model call. Each action's danger tier is fixed in the laptop's own code, never by a model, and dangerous ones wait for a physical key press. Laptop output never reaches a model.
+- **Laptop control by voice:** up to three actions planned in one model call. It opens folders and files by their spoken names and can point at things on the screen. Fixed rules in the laptop's own code decide what waits for a physical key press; a model can add a press, never remove one. Command output never reaches a model, and a bank, password manager or private window in front is never read.
 - **Routing:** a fast router model picks one of six routes; DeepSeek does the heavy reasoning, falling back to Groq and then local Gemma and Qwen.
 - **Hybrid RAG:** pgvector similarity fused with PostgreSQL full-text search via Reciprocal Rank Fusion.
 - **Safety:** five-tier tool authorization, prompt-injection defense, credential scrubbing; risky actions wait for my approval on my phone.
-- **ML:** a gradient-boosted model (R² 0.87, MAE 7.3 on a 0–100 scale) reproduces Noravi's job-fit scores instantly and at no cost. Retrained every Sunday; a new version replaces the old only if it's measurably better (1 promotion, 9 rejections since August).
-- **Observability:** about 1,430 tests across four repositories, every API call logged with its cost, metrics in Prometheus and Grafana. Under $5 a month since May 2026.
-- Voice and chat in English, Urdu and Punjabi.
+- **ML:** a gradient-boosted model (R² 0.87, MAE 7.3 on a 0–100 scale) reproduces Noravi's job-fit scores instantly and at no cost. Retrained every Sunday; a new version replaces the old only if it's measurably better.
+- **Observability:** about 2,800 tests across four repositories, every API call logged with its cost, metrics in Prometheus and Grafana. Under $5 a month since May 2026.
+- Voice and chat in English, Urdu and Punjabi, plus a voice mode for English with Urdu or Punjabi words mixed in.
 
 ### [Convolvger](https://github.com/fahadbilalsaleem/convolvger) — AI conversation archiver · [PyPI](https://pypi.org/project/convolvger/)
 
@@ -29,15 +29,16 @@ Turns public share links from eight AI providers (ChatGPT, Claude, Gemini, Grok,
 
 `Python 3.12+` `Pydantic` `Typer` `httpx` `pytest` `mypy --strict` `GitHub Actions`
 
-### [Taphonomy](https://github.com/fahadbilalsaleem/taphonomy) — FAT and exFAT evidence recovery in Rust · [write-up](https://fahadbilal.com/work/taphonomy/) · [explainer video](https://youtu.be/MB1GWNnh9Ss)
+### [Taphonomy](https://github.com/fahadbilalsaleem/taphonomy) — FAT, exFAT and NTFS evidence recovery in Rust · [write-up](https://fahadbilal.com/work/taphonomy/) · [explainer video](https://youtu.be/MB1GWNnh9Ss)
 
-Recovers deleted files from FAT12, FAT16, FAT32 and exFAT disk images, on MBR and GPT disks, and files orphaned by a quick format. Read-only, SHA-256 hashing, and a named refusal wherever a recovery can't be supported.
+Recovers deleted files from FAT12, FAT16, FAT32, exFAT and NTFS disk images, on MBR and GPT disks, files orphaned by a quick format from FAT, and whole JPEG photos by their content alone. Read-only, SHA-256 hashing, and a named refusal wherever a recovery can't be supported.
 
 - **exFAT:** 656 of 656 recovered files correct across all 20 NIST CFReDS exFAT images plus one made on Linux; the two files a simpler rule gets wrong are refused.
 - **FAT:** every recovered file matched NIST's content; the fragmented files The Sleuth Kit 4.12.1 recovers are refused rather than guessed.
-- **Process:** 28 decision records, 13 recorded experiments, 859 tests, fuzz targets replayed in CI. Current release v0.4.0, a static Linux binary.
+- **NTFS:** 680 files recovered from NIST's 24 NTFS images, each identical to what The Sleuth Kit reads for the same record. By NIST's own block tags one of them holds another file's data, so every NTFS recovery is labelled UNVERIFIED.
+- **Process:** 40 decision records, 13 recorded experiments, 1,145 tests, 5 fuzz targets. Current release v0.5.0, a static Linux binary.
 
-`Rust` `SHA-256` `FAT12/16/32` `exFAT` `GPT` `NIST CFReDS` `GitHub Actions`
+`Rust` `SHA-256` `FAT12/16/32` `exFAT` `NTFS` `GPT` `NIST CFReDS` `GitHub Actions`
 
 ### [Orbital Viewer](https://github.com/fahadbilalsaleem/orbital-viewer) — Satellite tasking · [live demo](https://geo.fahadbilal.com)
 
